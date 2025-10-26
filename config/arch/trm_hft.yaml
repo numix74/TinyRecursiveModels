@@ -1,0 +1,44 @@
+# TRM configuration optimized for High-Frequency Trading
+# This configuration adapts the Tiny Recursive Model for time-series market data
+
+name: recursive_reasoning.trm@TinyRecursiveReasoningModel_ACTV1
+
+loss:
+  name: losses@ACTLossHead
+  loss_type: stablemax_cross_entropy
+
+# ACT (Adaptive Computation Time) parameters
+halt_exploration_prob: 0.15  # Slightly higher for exploring market regimes
+halt_max_steps: 20  # Allow more reasoning steps for complex market patterns
+
+# Recursive reasoning cycles
+# H_cycles: outer cycles for high-level pattern recognition
+# L_cycles: inner cycles for detailed market state analysis
+H_cycles: 4
+L_cycles: 8
+
+# Transformer layers
+H_layers: 0  # No horizontal layers
+L_layers: 3  # Deeper lateral reasoning for market dynamics
+
+# Model dimensions
+hidden_size: 512
+num_heads: 8
+expansion: 4
+
+# Puzzle (symbol) embedding dimension
+puzzle_emb_ndim: ${.hidden_size}
+
+# Positional encodings
+# rope: Rotary Position Embeddings (good for sequential data like time-series)
+pos_encodings: rope
+
+# Precision for forward pass
+forward_dtype: bfloat16
+
+# Architecture variants
+mlp_t: False  # Use transformer instead of MLP for reasoning
+puzzle_emb_len: 16  # Embedding length for market instrument identifiers
+
+# ACT loss configuration
+no_ACT_continue: True  # Use sigmoid halt (simpler and more stable)

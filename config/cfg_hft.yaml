@@ -1,0 +1,49 @@
+# Configuration for training TRM on High-Frequency Trading data
+
+defaults:
+  - arch: trm_hft  # Use HFT-optimized TRM architecture
+
+# Dataset paths (update these to your HFT dataset location)
+data_paths:
+  - data/hft-dataset
+
+# Test set configuration
+test_set: all  # Evaluate on all test data
+
+# Training hyperparameters
+epochs: 100000  # Number of training epochs
+global_batch_size: 256  # Smaller batch size for HFT data
+lr: 5e-5  # Lower learning rate for fine-grained optimization
+weight_decay: 0.1
+
+# Puzzle embedding learning rate
+# Higher LR for embeddings to adapt quickly to different market regimes
+puzzle_emb_lr: 1e-3
+puzzle_emb_weight_decay: 0.1
+
+# Learning rate schedule
+warmup_steps: 1000  # Warmup steps
+lr_schedule: cosine  # Cosine annealing
+
+# Exponential Moving Average (EMA)
+ema: True  # Enable EMA for more stable trading predictions
+ema_rate: 0.999
+
+# Evaluation
+eval_interval: 2000  # Evaluate every 2000 steps
+evaluators:
+  - hft  # Use HFT-specific evaluator
+
+# Logging
+wandb_project: trm-hft  # Weights & Biases project name
+log_interval: 100  # Log every 100 steps
+
+# Checkpoint
+save_interval: 5000  # Save checkpoint every 5000 steps
+checkpoint_dir: checkpoints/hft
+
+# Random seed for reproducibility
+seed: 42
+
+# Distributed training (set num_gpus > 1 for multi-GPU)
+num_gpus: 1
